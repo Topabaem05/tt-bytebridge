@@ -23,6 +23,17 @@ def main():
     source = (ROOT / "examples/add.cu").read_bytes()
     program = compile_bytes("c", source)
     catalog = json.loads((ROOT / "tinybridge/models.json").read_bytes())
+    hybrid = {}
+    for key, report in json.loads((ROOT / "docs/hybrid-port.json").read_bytes()).items():
+        data = json.dumps(report["schedule_input"]).encode()
+        code = compile_bytes("s", data)
+        if code.hex() != report["program_hex"]:
+            raise RuntimeError("Compiled schedule disagrees with the published program")
+        hybrid[key] = {
+            "config_bytes": report["configuration_bytes"],
+            "program_bytes": len(code),
+            "program_hex": code.hex(),
+        }
     with tempfile.TemporaryDirectory() as tmp:
         onnx = Path(tmp) / "model.onnx"
         params = Path(tmp) / "model.tbw"
@@ -30,8 +41,9 @@ def main():
         model_code = compile_bytes("o", onnx.read_bytes(), "--params", str(params))
         raw = {
             "command_ascii_without_redirection": {
-                cmd: len(cmd.encode("ascii")) for cmd in ("tb c", "tb o", "tb h")
+                cmd: len(cmd.encode("ascii")) for cmd in ("tb c", "tb o", "tb h", "tb s")
             },
+            "hybrid_schedules": hybrid,
             "cuda": {
                 "source": len(source),
                 "program": program.decode("ascii"),

@@ -29,6 +29,10 @@ TT-NN runs the optimized path with three BF16 products for a typical FP32 matrix
 
 Projection packing merges the Q/K/V projections and the gate/up projections. Most catalog entries use split BF16 matrices with FP32 accumulation. Quasar 3.5 uses an FP32 product followed by an explicit reduction on the device to preserve close token rankings. Its original head has two seven-lane rotary halves. Each is separately padded to eight and the scaling still uses the original dimensions. This variant creates larger temporary tensors and is intended for small models.
 
+## Hybrid schedules
+
+The separate `tb s` command emits [packed schedules](hybrid.md) for compatible language ports. These schedules are binary and use a different interpreter from the tiny Llama path.
+
 ## Byte accounting
 
 Run `python examples/sizes.py` from the root to regenerate [sizes.json](sizes.json). Commands count ASCII bytes without a newline or redirection. Source bytes, code bytes, parameters, package Python source and pinned-model metadata are separate quantities. Python itself, NumPy, ONNX, PyTorch, TT-NN, accelerator libraries and generated device kernels are external dependencies.

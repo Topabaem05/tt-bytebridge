@@ -23,6 +23,7 @@ def main():
     sub.add_parser("c", help="Lower a supported CUDA kernel from stdin")
     onnx = sub.add_parser("o", help="Lower a small ONNX MLP from stdin")
     onnx.add_argument("--params", type=Path, help="Write external parameters to a new file")
+    sub.add_parser("s", help="Compile a hybrid layer schedule from a JSON configuration")
     sub.add_parser("h", help="Lower a pinned Hugging Face config from stdin")
     fetch = sub.add_parser(
         "fetch", help="Explicitly download the two pinned files for one small model"
@@ -50,6 +51,10 @@ def main():
             with opt.params.open("xb") as stream:
                 stream.write(pack(p))
         code = p.code
+    elif opt.cmd == "s":
+        from .schedule import MAX_CONFIG_BYTES, compile_schedule
+
+        code = compile_schedule(sys.stdin.buffer.read(MAX_CONFIG_BYTES + 1))
     elif opt.cmd == "h":
         code = compile_hf(sys.stdin.buffer.read(MAX_CONFIG + 1))
     elif opt.cmd == "fetch":

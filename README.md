@@ -1,8 +1,10 @@
 # TT ByteBridge
 
-Turn a small CUDA kernel, a sequential ONNX network or a pinned Llama configuration into a short instruction stream. Run it on a CPU or explicitly choose Tenstorrent TT-NN. The compiler and runtime are independent of network access.
+Compile small CUDA kernels, sequential ONNX networks, pinned Llama configurations or hybrid layer schedules into short instruction streams. Conversion runs offline. Hybrid language models use a separate matching TT-NN port.
 
-**Tested on a physical Tenstorrent Blackhole P150B.** The [offline board check](docs/board-hardware.json) passed all 28 cases. In a [six-checkpoint test](docs/text-hardware.json), the runner matched all 24 greedy decisions and all 308 prefix positions against CPU. These are numerical checks with one short prompt per model. Throughput, latency and power were outside the test.
+**Tested on a physical Tenstorrent Blackhole P150B.** The new [hybrid compiler](docs/hybrid.md) produced three-byte schedules for [Triolet 1.7B](https://huggingface.co/Haverbex/Triolet-1.7B-P150) and [DR-Tulu2 4B](https://huggingface.co/Haverbex/DR-Tulu2-4B-P150). The ports ran all 24 and 32 language layers and matched 203 greedy token decisions across 18 answers against independent Transformers CPU generation. The models, tokenizer files and runtime remain external.
+
+The earlier [offline board check](docs/board-hardware.json) passed all 28 cases. In a [six-checkpoint test](docs/text-hardware.json), the runner matched all 24 greedy decisions and all 308 prefix positions against CPU. These are numerical checks with one short prompt per model. Throughput, latency and power were outside the test.
 
 ```bash
 python -m pip install .
@@ -21,6 +23,8 @@ The 137-byte [example](examples/add.cu) becomes a single `+` byte. The command `
 | TRON 1 or TRON 2 encoder and policy | `EEA` + `EEEA` | 7 | Two parameter files and prepared features |
 | Alpina Micro 2.0-15K | `ILO` | 3 | 61,144-byte checkpoint and 744-byte config |
 | Quasar 3.5-100K | `ILLLO` | 5 | 414,928-byte checkpoint and 745-byte config |
+| Triolet 1.7B schedule | `18 0d 21` (hex) | 3 | TT-NN port, 3,457,635,616 weight-file bytes, config and tokenizer |
+| DR-Tulu2 4B schedule | `20 fc 07` (hex) | 3 | TT-NN language port, 9,078,627,480 weight-file bytes, config and tokenizer |
 
 The runtime interprets each instruction as a group of tensor operations. The same instruction stream can use different learned parameters. Program length says nothing about accelerator memory or speed. [Format details and limits](docs/format.md) · [Measured byte counts](docs/sizes.json)
 
@@ -84,6 +88,17 @@ tb check --backend hardware --model models/alpina --report board.json
 
 [Build a single Python file for a remote terminal](docs/device.md#transfer-one-file-to-a-remote-terminal) from the local Alpina files. It supports a device preflight, an offline CPU run, an explicit simulator run and a guarded hardware run. The builder never fetches files. The app needs NumPy, PyTorch and the host's accelerator runtime for device execution.
 
+## Compile a hybrid language model schedule
+
+Run `tb s` with a local text or multimodal configuration. Each matching port provides its own verified schedule reader. This example only checks a configuration, with no inference or weight downloads.
+
+```bash
+cd /path/to/Triolet-1.7B-P150
+tb s < stream/triolet.json | python3 -BS entry/launch.py --check --program -
+```
+
+See the [format, evidence and device commands](docs/hybrid.md). The general schedule compiler accepts four block kinds. Runtime coverage is limited to the two pinned ports.
+
 ## Test small slices from larger models
 
 [Reproduce the Triolet 1.7B and DR-Tulu2 4B checks](docs/p150-rows.md) with 29 pinned byte ranges totaling 12,328,128 weight bytes. The physical P150B trial passed four partial projections in two formats and seven component tests after a softmax normalization fix. The separate private archive builder includes a CPU check and TT-NN runner. It ships no large-model weights or complete decoder.
@@ -104,7 +119,7 @@ Each package includes CPU references and separate Blackhole simulator and physic
 
 - CUDA accepts the exact token pattern in `examples/add.cu` with `+`, `-` or `*`. It does not compile PTX, binaries, synchronization, arbitrary indexing, launch configuration or general CUDA C++.
 - ONNX supports single-chain FP32 `MatMul + Add` or `Gemm` with optional ELU, ReLU or sigmoid. External tensor files, dynamic dimensions, branches and unsupported operators fail explicitly.
-- Text support is restricted to the pinned tiny checkpoints. Triolet, DR-Tulu2 and MAGI-2 are outside this executable catalog.
+- `tb h` and `tb r --model` cover the tiny Llama catalog. Use `tb s` and the matching external launcher for Triolet or DR-Tulu2. This package does not run MAGI-2.
 - CPU is the default for `run` and `tb r`. Device execution requires `sim` or `hardware`. TT-NN automatic fallback is disabled. Command failures have a nonzero exit status.
 
 ```bash

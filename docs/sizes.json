@@ -2,7 +2,8 @@
   "command_ascii_without_redirection": {
     "tb c": 4,
     "tb h": 4,
-    "tb o": 4
+    "tb o": 4,
+    "tb s": 4
   },
   "cuda": {
     "program": "+",
@@ -17,6 +18,18 @@
     "TT-NN",
     "device kernels"
   ],
+  "hybrid_schedules": {
+    "dr": {
+      "config_bytes": 2896,
+      "program_bytes": 3,
+      "program_hex": "20fc07"
+    },
+    "triolet": {
+      "config_bytes": 1573,
+      "program_bytes": 3,
+      "program_hex": "180d21"
+    }
+  },
   "pin_catalog": 4511,
   "synthetic_onnx": {
     "file": 3049,
@@ -56,5 +69,5 @@
       "weights": 1874136
     }
   },
-  "tinybridge_python_sources": 53385
+  "tinybridge_python_sources": 57599
 }
