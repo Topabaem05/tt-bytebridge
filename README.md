@@ -84,6 +84,15 @@ tb check --backend hardware --model models/alpina --report board.json
 
 [Build a single Python file for a remote terminal](docs/device.md#transfer-one-file-to-a-remote-terminal) from the local Alpina files. It supports a device preflight, an offline CPU run, an explicit simulator run and a guarded hardware run. The builder never fetches files. The app needs NumPy, PyTorch and the host's accelerator runtime for device execution.
 
+## Test small slices from larger models
+
+[Reproduce the Triolet 1.7B and DR-Tulu2 4B checks](docs/p150-rows.md) with 29 pinned byte ranges totaling 12,328,128 weight bytes. The physical P150B trial passed four partial projections in two formats and seven component tests after a softmax normalization fix. The separate private archive builder includes a CPU check and TT-NN runner. It ships no large-model weights or complete decoder.
+
+```bash
+# Local inspection only. No download or device required.
+python -m tools.p150 plan
+```
+
 ## Tested ports
 
 - [Quasar 3.5-100K](https://huggingface.co/Haverbex/Quasar-3.5-100K-P150) includes the complete small text decoder, tokenizer and comparison records.

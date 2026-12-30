@@ -1,0 +1,648 @@
+{
+  "models": {
+    "dr": {
+      "repo": "allenai/DR-Tulu2-4B",
+      "revision": "bde87918a2252548660c1ed7cdb46bc87fc341d9"
+    },
+    "triolet": {
+      "repo": "LISNlab/Triolet-1.7B",
+      "revision": "2ac5dfa876dca2db3d8f6228c27152b13e755bee"
+    }
+  },
+  "rows": {
+    "d_a": {
+      "dtype": "BF16",
+      "file": "model-00001-of-00002.safetensors",
+      "key": "dr",
+      "offset": 1271533592,
+      "rows": [
+        0,
+        32
+      ],
+      "sha256": "af9606f1d8b08d9ac1a3ad271544b4f4dc3c68c89ea4d40d0c9aa5d62d04c461",
+      "shape": [
+        32,
+        2560
+      ],
+      "size": 163840,
+      "source_shape": [
+        32,
+        2560
+      ],
+      "tensor": "model.language_model.layers.0.linear_attn.in_proj_a.weight",
+      "total": 4973338264
+    },
+    "d_b": {
+      "dtype": "BF16",
+      "file": "model-00001-of-00002.safetensors",
+      "key": "dr",
+      "offset": 1271697432,
+      "rows": [
+        0,
+        32
+      ],
+      "sha256": "89da5bb789e20393e818c0791b0ad4f2be5d1e7927ae7d06849b79fe68278e8f",
+      "shape": [
+        32,
+        2560
+      ],
+      "size": 163840,
+      "source_shape": [
+        32,
+        2560
+      ],
+      "tensor": "model.language_model.layers.0.linear_attn.in_proj_b.weight",
+      "total": 4973338264
+    },
+    "d_conv": {
+      "dtype": "BF16",
+      "file": "model-00001-of-00002.safetensors",
+      "key": "dr",
+      "offset": 1271467992,
+      "rows": [
+        0,
+        8192
+      ],
+      "sha256": "9f3ea52c25dcde6ad91261994bbf4574ab713bed7b05946cd4974b22f97725ff",
+      "shape": [
+        8192,
+        1,
+        4
+      ],
+      "size": 65536,
+      "source_shape": [
+        8192,
+        1,
+        4
+      ],
+      "tensor": "model.language_model.layers.0.linear_attn.conv1d.weight",
+      "total": 4973338264
+    },
+    "d_decay": {
+      "dtype": "F32",
+      "file": "model-00001-of-00002.safetensors",
+      "key": "dr",
+      "offset": 57432,
+      "rows": [
+        0,
+        32
+      ],
+      "sha256": "6430c4f37da24f2359ac66cfdf295fbaf09f6e24e8ece890eb98c441ac6d0523",
+      "shape": [
+        32
+      ],
+      "size": 128,
+      "source_shape": [
+        32
+      ],
+      "tensor": "model.language_model.layers.0.linear_attn.A_log",
+      "total": 4973338264
+    },
+    "d_dt": {
+      "dtype": "BF16",
+      "file": "model-00001-of-00002.safetensors",
+      "key": "dr",
+      "offset": 1271533528,
+      "rows": [
+        0,
+        32
+      ],
+      "sha256": "9862c6e16cc1adef8de148c5ac316bb8323db3f956f99c131cb167fdeba25d15",
+      "shape": [
+        32
+      ],
+      "size": 64,
+      "source_shape": [
+        32
+      ],
+      "tensor": "model.language_model.layers.0.linear_attn.dt_bias",
+      "total": 4973338264
+    },
+    "d_emb": {
+      "dtype": "BF16",
+      "file": "model-00001-of-00002.safetensors",
+      "key": "dr",
+      "offset": 228312,
+      "rows": [
+        32,
+        64
+      ],
+      "sha256": "61fd47440ac6539232cbf860240a2a6db4dd89fae75a64ac20a3a9fe3f139627",
+      "shape": [
+        32,
+        2560
+      ],
+      "size": 163840,
+      "source_shape": [
+        248320,
+        2560
+      ],
+      "tensor": "model.language_model.embed_tokens.weight",
+      "total": 4973338264
+    },
+    "d_k": {
+      "dtype": "BF16",
+      "file": "model-00001-of-00002.safetensors",
+      "key": "dr",
+      "offset": 1282347032,
+      "rows": [
+        2048,
+        2176
+      ],
+      "sha256": "f5b95d9038f244b27b842aa2857472fed76fcde32fabbc3ca75faa52bf49f697",
+      "shape": [
+        128,
+        2560
+      ],
+      "size": 655360,
+      "source_shape": [
+        8192,
+        2560
+      ],
+      "tensor": "model.language_model.layers.0.linear_attn.in_proj_qkv.weight",
+      "total": 4973338264
+    },
+    "d_norm": {
+      "dtype": "BF16",
+      "file": "model-00001-of-00002.safetensors",
+      "key": "dr",
+      "offset": 1271462872,
+      "rows": [
+        0,
+        2560
+      ],
+      "sha256": "8104f6b0c777fd9bc60925f81a7179cfb7bf9621b4abf26a4d0f98b6e9a9bfe9",
+      "shape": [
+        2560
+      ],
+      "size": 5120,
+      "source_shape": [
+        2560
+      ],
+      "tensor": "model.language_model.layers.0.input_layernorm.weight",
+      "total": 4973338264
+    },
+    "d_q": {
+      "dtype": "BF16",
+      "file": "model-00001-of-00002.safetensors",
+      "key": "dr",
+      "offset": 1271861272,
+      "rows": [
+        0,
+        128
+      ],
+      "sha256": "5ad835866eb36b2d644db71d529fe6f7b29f928022fdc5a985550a151c5c0dd8",
+      "shape": [
+        128,
+        2560
+      ],
+      "size": 655360,
+      "source_shape": [
+        8192,
+        2560
+      ],
+      "tensor": "model.language_model.layers.0.linear_attn.in_proj_qkv.weight",
+      "total": 4973338264
+    },
+    "d_rms": {
+      "dtype": "F32",
+      "file": "model-00001-of-00002.safetensors",
+      "key": "dr",
+      "offset": 57560,
+      "rows": [
+        0,
+        128
+      ],
+      "sha256": "002b93ce1e2744fb62e62bd8b840687e21ee752f44b4ef175af9ba6c883161bb",
+      "shape": [
+        128
+      ],
+      "size": 512,
+      "source_shape": [
+        128
+      ],
+      "tensor": "model.language_model.layers.0.linear_attn.norm.weight",
+      "total": 4973338264
+    },
+    "d_v": {
+      "dtype": "BF16",
+      "file": "model-00001-of-00002.safetensors",
+      "key": "dr",
+      "offset": 1292832792,
+      "rows": [
+        4096,
+        4352
+      ],
+      "sha256": "32c47c3d9c28806e25f372ac66997c1c475cca880cffbe40bb4a67f16416c3b6",
+      "shape": [
+        256,
+        2560
+      ],
+      "size": 1310720,
+      "source_shape": [
+        8192,
+        2560
+      ],
+      "tensor": "model.language_model.layers.0.linear_attn.in_proj_qkv.weight",
+      "total": 4973338264
+    },
+    "d_z": {
+      "dtype": "BF16",
+      "file": "model-00001-of-00002.safetensors",
+      "key": "dr",
+      "offset": 1313804312,
+      "rows": [
+        0,
+        256
+      ],
+      "sha256": "e563d19acb0da920c7b9a1c96d53ebca1eeb655d612ac1a7efa00ee7b946b892",
+      "shape": [
+        256,
+        2560
+      ],
+      "size": 1310720,
+      "source_shape": [
+        4096,
+        2560
+      ],
+      "tensor": "model.language_model.layers.0.linear_attn.in_proj_z.weight",
+      "total": 4973338264
+    },
+    "df_k": {
+      "dtype": "BF16",
+      "file": "model-00001-of-00002.safetensors",
+      "key": "dr",
+      "offset": 2888702808,
+      "rows": [
+        0,
+        256
+      ],
+      "sha256": "8f6498788403c0947d720b83ccb1af8dbf7e51379879e1329611f64b6738516a",
+      "shape": [
+        256,
+        2560
+      ],
+      "size": 1310720,
+      "source_shape": [
+        1024,
+        2560
+      ],
+      "tensor": "model.language_model.layers.3.self_attn.k_proj.weight",
+      "total": 4973338264
+    },
+    "df_kn": {
+      "dtype": "BF16",
+      "file": "model-00001-of-00002.safetensors",
+      "key": "dr",
+      "offset": 2888702296,
+      "rows": [
+        0,
+        256
+      ],
+      "sha256": "ec77a0e658adbc8c64833cdebf9be9e13f50fa7375ad61217530c54e97c5d135",
+      "shape": [
+        256
+      ],
+      "size": 512,
+      "source_shape": [
+        256
+      ],
+      "tensor": "model.language_model.layers.3.self_attn.k_norm.weight",
+      "total": 4973338264
+    },
+    "df_q": {
+      "dtype": "BF16",
+      "file": "model-00001-of-00002.safetensors",
+      "key": "dr",
+      "offset": 2914917720,
+      "rows": [
+        0,
+        512
+      ],
+      "sha256": "eaf15ea7770ef2d2e75f9c7f78a4455d12153b0c78783ec567da158037cb1264",
+      "shape": [
+        512,
+        2560
+      ],
+      "size": 2621440,
+      "source_shape": [
+        8192,
+        2560
+      ],
+      "tensor": "model.language_model.layers.3.self_attn.q_proj.weight",
+      "total": 4973338264
+    },
+    "df_qn": {
+      "dtype": "BF16",
+      "file": "model-00001-of-00002.safetensors",
+      "key": "dr",
+      "offset": 2914917208,
+      "rows": [
+        0,
+        256
+      ],
+      "sha256": "6699f543299caa89ffbd9bd87d4ad8a73411bd7c77a9c43a4b712e317e51821b",
+      "shape": [
+        256
+      ],
+      "size": 512,
+      "source_shape": [
+        256
+      ],
+      "tensor": "model.language_model.layers.3.self_attn.q_norm.weight",
+      "total": 4973338264
+    },
+    "df_v": {
+      "dtype": "BF16",
+      "file": "model-00001-of-00002.safetensors",
+      "key": "dr",
+      "offset": 2956860760,
+      "rows": [
+        0,
+        256
+      ],
+      "sha256": "f9c3c968fd0408e4c8bae7a39fc1a940175a138890f3b1b57a517a02599342db",
+      "shape": [
+        256,
+        2560
+      ],
+      "size": 1310720,
+      "source_shape": [
+        1024,
+        2560
+      ],
+      "tensor": "model.language_model.layers.3.self_attn.v_proj.weight",
+      "total": 4973338264
+    },
+    "t_b": {
+      "dtype": "BF16",
+      "file": "model.safetensors",
+      "key": "triolet",
+      "offset": 524353312,
+      "rows": [
+        0,
+        64
+      ],
+      "sha256": "539c52b53f9943e3a42834f6bbe066a8dea413a9311ddb139f25286d605277ea",
+      "shape": [
+        64,
+        2048
+      ],
+      "size": 262144,
+      "source_shape": [
+        6144,
+        2048
+      ],
+      "tensor": "model.layers.0.conv.in_proj.weight",
+      "total": 3457635616
+    },
+    "t_c": {
+      "dtype": "BF16",
+      "file": "model.safetensors",
+      "key": "triolet",
+      "offset": 532741920,
+      "rows": [
+        2048,
+        2112
+      ],
+      "sha256": "953e5bd367e135bac208f7fa028cd72ea1a1a8ad5f518cc67e8df067964ed177",
+      "shape": [
+        64,
+        2048
+      ],
+      "size": 262144,
+      "source_shape": [
+        6144,
+        2048
+      ],
+      "tensor": "model.layers.0.conv.in_proj.weight",
+      "total": 3457635616
+    },
+    "t_conv": {
+      "dtype": "BF16",
+      "file": "model.safetensors",
+      "key": "triolet",
+      "offset": 524324640,
+      "rows": [
+        0,
+        2048
+      ],
+      "sha256": "29e23aab3e6ca6bed8f6a1f5330c00bbea3b7e49af1389a41658ca76cee3b91f",
+      "shape": [
+        2048,
+        1,
+        7
+      ],
+      "size": 28672,
+      "source_shape": [
+        2048,
+        1,
+        7
+      ],
+      "tensor": "model.layers.0.conv.conv.weight",
+      "total": 3457635616
+    },
+    "t_emb": {
+      "dtype": "BF16",
+      "file": "model.safetensors",
+      "key": "triolet",
+      "offset": 163616,
+      "rows": [
+        32,
+        64
+      ],
+      "sha256": "b44cc9bd76642cd1a7bc7514247d1e337afaaab0fb54da61e677060df868d1a5",
+      "shape": [
+        32,
+        2048
+      ],
+      "size": 131072,
+      "source_shape": [
+        128000,
+        2048
+      ],
+      "tensor": "model.embed_tokens.weight",
+      "total": 3457635616
+    },
+    "t_norm": {
+      "dtype": "BF16",
+      "file": "model.safetensors",
+      "key": "triolet",
+      "offset": 652283680,
+      "rows": [
+        0,
+        2048
+      ],
+      "sha256": "6d774798c629e63a8fcda6b42a6c3fe12cab79cb1cc720e5cc468820fbb39775",
+      "shape": [
+        2048
+      ],
+      "size": 4096,
+      "source_shape": [
+        2048
+      ],
+      "tensor": "model.layers.0.operator_norm.weight",
+      "total": 3457635616
+    },
+    "t_x": {
+      "dtype": "BF16",
+      "file": "model.safetensors",
+      "key": "triolet",
+      "offset": 541130528,
+      "rows": [
+        4096,
+        4160
+      ],
+      "sha256": "1b63041c1ad043cba5f1c9a7c3ea969c3b534a2b4868e5fd3a5e984d6a9668dc",
+      "shape": [
+        64,
+        2048
+      ],
+      "size": 262144,
+      "source_shape": [
+        6144,
+        2048
+      ],
+      "tensor": "model.layers.0.conv.in_proj.weight",
+      "total": 3457635616
+    },
+    "ts_gate": {
+      "dtype": "BF16",
+      "file": "model.safetensors",
+      "key": "triolet",
+      "offset": 2821832480,
+      "rows": [
+        0,
+        16
+      ],
+      "sha256": "fbe731a76526fdd5d160a33ed7ec9877a52019e5d4949907145dc496e7c23f3e",
+      "shape": [
+        16,
+        2048
+      ],
+      "size": 65536,
+      "source_shape": [
+        16,
+        2048
+      ],
+      "tensor": "model.layers.4.self_attn.gate_proj.weight",
+      "total": 3457635616
+    },
+    "ts_k": {
+      "dtype": "BF16",
+      "file": "model.safetensors",
+      "key": "triolet",
+      "offset": 2821898272,
+      "rows": [
+        0,
+        128
+      ],
+      "sha256": "8da6945ce10a596d3cecff2a78c5e96cd703e302b0cffd4960776ea55aa1a6ee",
+      "shape": [
+        128,
+        2048
+      ],
+      "size": 524288,
+      "source_shape": [
+        512,
+        2048
+      ],
+      "tensor": "model.layers.4.self_attn.k_proj.weight",
+      "total": 3457635616
+    },
+    "ts_kn": {
+      "dtype": "BF16",
+      "file": "model.safetensors",
+      "key": "triolet",
+      "offset": 2821898016,
+      "rows": [
+        0,
+        128
+      ],
+      "sha256": "ebe146f5f4d033768a7c1ee6d0d772bc3ce8b0cc2918d551580d4e62af0c427a",
+      "shape": [
+        128
+      ],
+      "size": 256,
+      "source_shape": [
+        128
+      ],
+      "tensor": "model.layers.4.self_attn.k_norm.weight",
+      "total": 3457635616
+    },
+    "ts_q": {
+      "dtype": "BF16",
+      "file": "model.safetensors",
+      "key": "triolet",
+      "offset": 2832384288,
+      "rows": [
+        0,
+        128
+      ],
+      "sha256": "984f8d0023e6bc958e6cdb80a45ada658bb982662744a041bb17ba3e46cdae56",
+      "shape": [
+        128,
+        2048
+      ],
+      "size": 524288,
+      "source_shape": [
+        2048,
+        2048
+      ],
+      "tensor": "model.layers.4.self_attn.q_proj.weight",
+      "total": 3457635616
+    },
+    "ts_qn": {
+      "dtype": "BF16",
+      "file": "model.safetensors",
+      "key": "triolet",
+      "offset": 2832384032,
+      "rows": [
+        0,
+        128
+      ],
+      "sha256": "ecdb8e935057537f0726a0fe910d8b007173c71b3976691d6cc6aa173a24052c",
+      "shape": [
+        128
+      ],
+      "size": 256,
+      "source_shape": [
+        128
+      ],
+      "tensor": "model.layers.4.self_attn.q_norm.weight",
+      "total": 3457635616
+    },
+    "ts_v": {
+      "dtype": "BF16",
+      "file": "model.safetensors",
+      "key": "triolet",
+      "offset": 2840772896,
+      "rows": [
+        0,
+        128
+      ],
+      "sha256": "2238f0027e4fc2488e54ecf40a643fdc79d228409846555db209eadfbd9f8c25",
+      "shape": [
+        128,
+        2048
+      ],
+      "size": 524288,
+      "source_shape": [
+        512,
+        2048
+      ],
+      "tensor": "model.layers.4.self_attn.v_proj.weight",
+      "total": 3457635616
+    }
+  },
+  "terms": {
+    "LICENSE": {
+      "sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+      "size": 10574
+    },
+    "NOTICE": {
+      "sha256": "b542f5aebbc3097cf2da565a63309418e01cf4f2b2985690f5c53d68f0314287",
+      "size": 2429
+    }
+  }
+}
