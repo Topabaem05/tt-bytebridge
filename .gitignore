@@ -16,3 +16,8 @@ __pycache__/
 .DS_Store
 runs/
 models/
+
+*.pyz
+/board.json
+/cpu.json
+/sim.json

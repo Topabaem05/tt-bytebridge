@@ -17,6 +17,35 @@ The CPU text check also needs PyTorch. A basic array-only check requires only Nu
 
 Before using a paid service, check which device it offers, whether shell access is included, the minimum charge, any storage costs, and how to release it. An inference-only API cannot run this Python program.
 
+## Transfer one file to a remote terminal
+
+For an offline Linux host, make a Python zip application on your existing machine after fetching Alpina as above. It bundles just the local test code, the two pinned model files and attribution. It excludes your environment, SSH settings, drivers and tokens. Both machines need Python 3.10 or later. Running the checks needs NumPy and PyTorch. Accelerator runs also need TT-NN and a compatible installation on the host.
+
+```bash
+python tools/pack_board.py models/alpina tt-board.pyz
+python tt-board.pyz cpu
+python tt-board.pyz verify cpu.json --expect cpu
+```
+
+The builder prints the byte count and SHA-256 of the app. Keep that copy for verification. In a VS Code window connected to the instance, copy just `tt-board.pyz` to a writable directory and use a terminal in that directory. Compare its SHA-256 with the original before executing it.
+
+```bash
+sha256sum tt-board.pyz
+python tt-board.pyz info
+```
+
+The info command checks module availability and access to device 0 without opening the device. If it reports missing prerequisites, check the environment selected by the remote terminal. Choose a Blackhole instance with a visible device and the TT software stack. Start in a clean shell with no simulation settings. Then run these commands on the instance.
+
+```bash
+unset TT_METAL_SIMULATOR TT_METAL_SLOW_DISPATCH_MODE TT_METAL_DISABLE_SFPLOADMACRO
+python tt-board.pyz hardware
+python tt-board.pyz verify board.json --expect hardware
+```
+
+Each mode writes a new report and refuses to overwrite an existing one. Use `--report new.json` to name a fresh file. Copy the JSON back, release the instance promptly and repeat the last command locally with your original app. This checks internal consistency and correspondence to the exact app you used. A JSON file alone cannot authenticate a physical device or its operator.
+
+The app tests 18 elementwise cases, three matrix products, three small networks and four decoder calls. It checks every top choice over 102 prefix positions. It also checks repeatability on 24 array cases and one full decoder call. The reference [simulated run](board-sim.json) passed all 28 checks. To rehearse, set the simulator variables described below and use `python tt-board.pyz sim` followed by `python tt-board.pyz verify sim.json --expect sim`.
+
 ## On a physical instance
 
 A browser IDE terminal and a VS Code Remote SSH terminal both work if they run commands on the Linux host with the card. In VS Code, use **Remote-SSH: Connect to Host** with the provider's existing host entry and open the checkout on that host. See the [Tenstorrent connection FAQ](https://docs.tenstorrent.com/tt-vscode-toolkit/faq/). Keep access keys out of the repository, shell history and reports.

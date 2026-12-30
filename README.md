@@ -80,6 +80,17 @@ unset TT_METAL_SIMULATOR TT_METAL_SLOW_DISPATCH_MODE TT_METAL_DISABLE_SFPLOADMAC
 tb check --backend hardware --model models/alpina --report board.json
 ```
 
+## Offline checks in VS Code
+
+[Build a single Python file for a remote terminal](docs/device.md#transfer-one-file-to-a-remote-terminal) from the local Alpina files. It supports a device preflight, an offline CPU run, an explicit simulator run and a guarded hardware run. The builder never fetches files. The app needs NumPy, PyTorch and the host's accelerator runtime for device execution.
+
+## Tested ports
+
+- [Quasar 3.5-100K](https://huggingface.co/Haverbex/Quasar-3.5-100K-P150) includes the complete small text decoder, tokenizer and comparison records.
+- [TRON 1 Point-Foot](https://huggingface.co/Haverbex/TRON1-PointFoot-P150) and [TRON 2 Sole-Foot](https://huggingface.co/Haverbex/TRON2-SoleFoot-P150) each use two short programs. These packages run numerical checks on prepared arrays only. They do not drive robots.
+
+All three packages have CPU references and Blackhole simulator results. No physical board was used.
+
 ## Scope and tests
 
 - CUDA accepts the exact token pattern in `examples/add.cu` with `+`, `-` or `*`. It does not compile PTX, binaries, synchronization, arbitrary indexing, launch configuration or general CUDA C++.
