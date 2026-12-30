@@ -3,13 +3,12 @@
 import os
 from contextlib import nullcontext
 from hashlib import sha256
-from importlib.metadata import version
 from pathlib import Path
 
 import numpy as np
 
 from .cuda import ADD, compile_cuda
-from .device import Device
+from .device import Device, runtime_version
 from .hf import MAX_CONFIG, bind, compile_hf, cpu_logits, small_file
 from .program import Program, cpu, require
 
@@ -68,10 +67,12 @@ def exercise(backend, device_id, model=None):
         if dev is not None:
             report.update(
                 arch=dev.arch,
-                ttnn=version("ttnn"),
+                ttnn=runtime_version(),
                 torch=str(dev.torch.__version__),
                 throw_exception_on_fallback=bool(dev.tt.CONFIG.throw_exception_on_fallback),
             )
+            if backend == "hardware":
+                report.update(physical_nodes=dev.nodes, logical_devices=dev.logical_devices)
             if backend == "sim":
                 report["simulator_sha256"] = sha256(
                     Path(os.environ["TT_METAL_SIMULATOR"]).read_bytes()

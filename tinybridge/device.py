@@ -2,7 +2,9 @@
 
 import os
 from collections import Counter
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
+from subprocess import SubprocessError, check_output
 
 import numpy as np
 
@@ -13,9 +15,41 @@ def tile(n):
     return (n + 31) // 32 * 32
 
 
+def runtime_version():
+    """The managed IDE builds TT-NN from a tt-metal checkout without wheel metadata."""
+    try:
+        return version("ttnn")
+    except PackageNotFoundError:
+        import ttnn
+
+        source = Path(ttnn.__file__).resolve()
+        for root in source.parents:
+            if (root / ".git").exists() and (root / "tt_metal").is_dir():
+                try:
+                    rev = check_output(
+                        ["git", "-C", str(root), "describe", "--tags", "--always"],
+                        timeout=4,
+                        text=True,
+                    ).strip()
+                    if rev:
+                        return "source:" + rev
+                except (OSError, SubprocessError):
+                    pass
+                break
+        return "source:" + str(getattr(ttnn, "__version__", "unknown"))
+
+
+def accessible_nodes():
+    return sorted(
+        int(p.name)
+        for p in Path("/dev/tenstorrent").glob("[0-9]*")
+        if p.name.isdigit() and p.is_char_device() and os.access(p, os.R_OK | os.W_OK)
+    )
+
+
 def has_hardware(index):
-    node = Path("/dev/tenstorrent") / str(index)
-    if not (node.is_char_device() and os.access(node, os.R_OK | os.W_OK)):
+    nodes = accessible_nodes()
+    if index not in nodes and not (index == 0 and len(nodes) == 1):
         return False
     for vendor in Path("/sys/bus/pci/devices").glob("*/vendor"):
         try:
@@ -66,7 +100,21 @@ class Device:
             require(
                 ttnn.CONFIG.throw_exception_on_fallback, "Automatic fallback is disabled by design"
             )
+            if self.mode == "hardware":
+                self.nodes = accessible_nodes()
+                self.logical_devices = ttnn.get_num_devices()
+                require(self.index < self.logical_devices, "Missing logical device")
+                if self.index not in self.nodes:
+                    require(
+                        self.index == 0 and len(self.nodes) == self.logical_devices == 1,
+                        "Ambiguous assignment of a physical node",
+                    )
             self.handle = ttnn.open_device(device_id=self.index)
+            if self.mode == "hardware":
+                require(
+                    "libttsim" not in Path("/proc/self/maps").read_text().lower(),
+                    "Simulator mapped into the hardware process",
+                )
             self.arch = str(self.handle.arch())
             if self.mode == "sim":
                 require("BLACKHOLE" in self.arch.upper(), "Expected the Blackhole simulator")

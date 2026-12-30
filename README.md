@@ -2,7 +2,7 @@
 
 Turn a small CUDA kernel, a sequential ONNX network or a pinned Llama configuration into a short instruction stream. Run it on a CPU or explicitly choose Tenstorrent TT-NN. The compiler and runtime are independent of network access.
 
-**Verification status** · CPU and Blackhole simulation. No physical-board latency, throughput, power or compatibility claim is made here.
+**Tested on a physical Tenstorrent Blackhole P150B.** The [offline board check](docs/board-hardware.json) passed all 28 cases. In a [six-checkpoint test](docs/text-hardware.json), the runner matched all 24 greedy decisions and all 308 prefix positions against CPU. These are numerical checks with one short prompt per model. Throughput, latency and power were outside the test.
 
 ```bash
 python -m pip install .
@@ -89,7 +89,7 @@ tb check --backend hardware --model models/alpina --report board.json
 - [Quasar 3.5-100K](https://huggingface.co/Haverbex/Quasar-3.5-100K-P150) includes the complete small text decoder, tokenizer and comparison records.
 - [TRON 1 Point-Foot](https://huggingface.co/Haverbex/TRON1-PointFoot-P150) and [TRON 2 Sole-Foot](https://huggingface.co/Haverbex/TRON2-SoleFoot-P150) each use two short programs. These packages run numerical checks on prepared arrays only. They do not drive robots.
 
-All three packages have CPU references and Blackhole simulator results. No physical board was used.
+Each package includes CPU references and separate Blackhole simulator and physical P150B results. Both TRON packages check the encoder, policy and chained path on 64 prepared examples. The broader Quasar suite matches 739 of 740 CPU top choices on the board, including every generated token. The one difference occurred in a synthetic 31-token sequence outside the six-checkpoint smoke test.
 
 ## Scope and tests
 
@@ -104,4 +104,4 @@ python -m unittest discover -s tests
 tb check --backend cpu
 ```
 
-[Blackhole simulation report](docs/blackhole-sim.json) · [Source models and attribution](NOTICE)
+[P150B report](docs/board-hardware.json) · [Blackhole simulation report](docs/blackhole-sim.json) · [Source models and attribution](NOTICE)
