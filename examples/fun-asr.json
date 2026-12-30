@@ -1,0 +1,43 @@
+{
+  "adaptor_num_hidden_layers": 2,
+  "encoder_config": {
+    "encoder_layers": 50,
+    "model_type": "fun_asr_nano_encoder",
+    "num_timestamp_prediction_blocks": 20
+  },
+  "model_type": "fun_asr_nano",
+  "text_config": {
+    "layer_types": [
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention"
+    ],
+    "model_type": "qwen3",
+    "num_hidden_layers": 28
+  }
+}

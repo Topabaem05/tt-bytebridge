@@ -1,0 +1,43 @@
+{
+  "source": "FunAudioLLM/Fun-ASR-Nano-2512-GGUF",
+  "revision": "7e2d2983037df4c666c513b4cc58f833a767b6f1",
+  "config_sha256": "c7c4a30316929631ac5fabc5fb3c0dd3278dcc9809670720c5920186285d004a",
+  "compiler_sha256": "71a793130174afc4bf2aedf4645dc6efe6d77054e284a9d1a2556a81ff63c004",
+  "tests": [
+    {
+      "format": "q8_0",
+      "spans_offset_length": [
+        [
+          0,
+          3967
+        ],
+        [
+          9264,
+          2327
+        ]
+      ],
+      "bytes": 6294,
+      "program": "322570",
+      "prefix_sha256": "b6f06c20b9b906e1ebb13c142093d1fbb5bfcc60eab3d8ff1f0a3f36ec4b210b"
+    },
+    {
+      "format": "f16",
+      "spans_offset_length": [
+        [
+          0,
+          3966
+        ],
+        [
+          9263,
+          2327
+        ]
+      ],
+      "bytes": 6293,
+      "program": "322570",
+      "prefix_sha256": "7365ce5f2f52b4dd1ff591191489d75b4018f48adfc3878751fe6a2742ba3341"
+    }
+  ],
+  "corruptions_rejected": 8,
+  "weights_loaded": false,
+  "scope": "Bounded prefix and embedded-config fixtures with declared file lengths. The full GGUF files were verified separately on the cloud host."
+}

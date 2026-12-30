@@ -24,3 +24,9 @@ athenista/slm-tavenel-story-935k (mit)
 https://huggingface.co/athenista/slm-tavenel-story-935k/tree/9e9ba49e998ac1e536731798d337d1c2f7c21858
 
 Third-party names and marks belong to their owners. This is an independent project.
+
+The speech schedule example contains layer counts and architecture fields for
+FunAudioLLM/Fun-ASR-Nano-2512. The audio.cpp metadata checks refer to
+https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-2512-GGUF/tree/7e2d2983037df4c666c513b4cc58f833a767b6f1
+The export publisher identifies the FunASR Model Open Source License Agreement v1.1
+as the terms for the upstream weights. Neither those files nor recorded audio are included.

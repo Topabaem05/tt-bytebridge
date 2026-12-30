@@ -1,6 +1,6 @@
 # TT ByteBridge
 
-Compile small CUDA kernels, sequential ONNX networks, pinned Llama configurations or hybrid layer schedules into short instruction streams. Conversion runs offline. Hybrid language models use a separate matching TT-NN port.
+Compile small CUDA kernels, sequential ONNX networks, pinned Llama configurations, hybrid layer schedules or speech stage counts into short instruction streams. Conversion runs offline. Hybrid language models and speech recognition use separate matching TT-NN ports.
 
 **Tested on a physical Tenstorrent Blackhole P150B.** The new [hybrid compiler](docs/hybrid.md) produced three-byte schedules for [Triolet 1.7B](https://huggingface.co/Haverbex/Triolet-1.7B-P150) and [DR-Tulu2 4B](https://huggingface.co/Haverbex/DR-Tulu2-4B-P150). The ports ran all 24 and 32 language layers and matched 203 greedy token decisions across 18 answers against independent Transformers CPU generation. The models, tokenizer files and runtime remain external.
 
@@ -25,6 +25,7 @@ The 137-byte [example](examples/add.cu) becomes a single `+` byte. The command `
 | Quasar 3.5-100K | `ILLLO` | 5 | 414,928-byte checkpoint and 745-byte config |
 | Triolet 1.7B schedule | `18 0d 21` (hex) | 3 | TT-NN port, 3,457,635,616 weight-file bytes, config and tokenizer |
 | DR-Tulu2 4B schedule | `20 fc 07` (hex) | 3 | TT-NN language port, 9,078,627,480 weight-file bytes, config and tokenizer |
+| [Fun-ASR-Nano-2512](docs/asr.md) schedule | `32 25 70` (hex) | 3 | TT-NN speech port, original Q8_0 or F16 GGUF, mono WAV |
 
 The runtime interprets each instruction as a group of tensor operations. The same instruction stream can use different learned parameters. Program length says nothing about accelerator memory or speed. [Format details and limits](docs/format.md) · [Measured byte counts](docs/sizes.json)
 
@@ -98,6 +99,15 @@ tb s < stream/triolet.json | python3 -BS entry/launch.py --check --program -
 ```
 
 See the [format, evidence and device commands](docs/hybrid.md). The general schedule compiler accepts four block kinds. Runtime coverage is limited to the two pinned ports.
+
+## Compile an audio schedule
+
+```bash
+tb a < examples/fun-asr.json | od -An -tx1
+# 32 25 70
+```
+
+The [audio compiler](docs/asr.md) can also read two short spans from an existing standalone GGUF with `tb a --gguf FILE`. The [Fun-ASR-Nano-2512 P150 port](https://huggingface.co/Haverbex/Fun-ASR-Nano-2512-P150) verifies the full checkpoint before recognition. Both Q8_0 and F16 use the same stage counts.
 
 ## Test small slices from larger models
 

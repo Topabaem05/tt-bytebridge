@@ -23,6 +23,10 @@ def main():
     sub.add_parser("c", help="Lower a supported CUDA kernel from stdin")
     onnx = sub.add_parser("o", help="Lower a small ONNX MLP from stdin")
     onnx.add_argument("--params", type=Path, help="Write external parameters to a new file")
+    speech = sub.add_parser("a", help="Compile a three-byte Fun-ASR-Nano stage schedule")
+    speech.add_argument(
+        "--gguf", type=Path, help="Read the pinned local GGUF metadata instead of stdin JSON"
+    )
     sub.add_parser("s", help="Compile a hybrid layer schedule from a JSON configuration")
     sub.add_parser("h", help="Lower a pinned Hugging Face config from stdin")
     fetch = sub.add_parser(
@@ -51,6 +55,13 @@ def main():
             with opt.params.open("xb") as stream:
                 stream.write(pack(p))
         code = p.code
+    elif opt.cmd == "a":
+        from .audio import MAX_CONFIG_BYTES, compile_audio, compile_gguf
+
+        if opt.gguf is None:
+            code = compile_audio(sys.stdin.buffer.read(MAX_CONFIG_BYTES + 1))
+        else:
+            code = compile_gguf(opt.gguf)
     elif opt.cmd == "s":
         from .schedule import MAX_CONFIG_BYTES, compile_schedule
 
