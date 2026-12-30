@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tt-bytebridge"
+version = "0.1.0"
+description = "Small, checked tensor programs for CPU and Tenstorrent TT-NN"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+onnx = ["onnx>=1.16"]
+text = ["torch>=2.4"]
+test = ["onnx>=1.16", "onnxruntime>=1.18"]
+
+[project.scripts]
+tb = "tinybridge.__main__:main"
+
+[tool.setuptools]
+packages = ["tinybridge"]
+
+[tool.setuptools.package-data]
+tinybridge = ["models.json"]
+
+[tool.ruff]
+line-length = 100

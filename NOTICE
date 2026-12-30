@@ -1,0 +1,26 @@
+TT ByteBridge
+
+This project includes TT-NN decoder code adapted from earlier Haverbex simulator ports.
+The original source code of this project is distributed under the Apache License 2.0.
+
+The catalog stores configuration digests and short token-ID test vectors. Model weights, tokenizers, the TT-NN runtime and simulator binaries are external. Each model retains its original license.
+
+Convergent-ch/Alpina-Micro-2.0-15K (apache-2.0)
+https://huggingface.co/Convergent-ch/Alpina-Micro-2.0-15K/tree/1234545c21895218c0023a4096d00add2f230dac
+
+kfrancesco1/LoomNano-100K (apache-2.0)
+https://huggingface.co/kfrancesco1/LoomNano-100K/tree/5f1cd3f1e93ad6b79890a3d6aeec99d452b0ddf3
+
+Convergent-ch/Quasar-3.2-256K (apache-2.0)
+https://huggingface.co/Convergent-ch/Quasar-3.2-256K/tree/add318dd56d3b1e551eb1061f9124231a3857644
+
+Convergent-ch/Quasar-3.2-461K (apache-2.0)
+https://huggingface.co/Convergent-ch/Quasar-3.2-461K/tree/cd1977de0cb7682e6dedf6a7d49056731a853603
+
+Convergent-ch/Quasar-3.5-100K (apache-2.0)
+https://huggingface.co/Convergent-ch/Quasar-3.5-100K/tree/3b8938bc8a3abf5641d3366d8a5397f5121bb39e
+
+athenista/slm-tavenel-story-935k (mit)
+https://huggingface.co/athenista/slm-tavenel-story-935k/tree/9e9ba49e998ac1e536731798d337d1c2f7c21858
+
+Third-party names and marks belong to their owners. This is an independent project.

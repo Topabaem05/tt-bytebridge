@@ -1,0 +1,96 @@
+# TT ByteBridge
+
+Turn a small CUDA kernel, a sequential ONNX network or a pinned Llama configuration into a short instruction stream. Run it on a CPU or explicitly choose Tenstorrent TT-NN. The compiler and runtime are independent of network access.
+
+**Verification status** · CPU and Blackhole simulation. No physical-board latency, throughput, power or compatibility claim is made here.
+
+```bash
+python -m pip install .
+tb c < examples/add.cu | tb r --x '[2,3]' --y '[5,8]'
+# {"backend": "cpu", "result": [7.0, 11.0]}
+```
+
+The 137-byte [example](examples/add.cu) becomes a single `+` byte. The command `tb c` takes four ASCII bytes without redirection. Weights, runtime code, library dependencies, memory allocation and compiled device kernels live outside the instruction stream.
+
+## What fits in a few bytes?
+
+| Input | Program | Bytes | Separate inputs |
+| --- | --- | ---: | --- |
+| Contiguous addition kernel | `+` | 1 | Two equally shaped FP32 arrays |
+| Three dense layers with two ELUs | `EEA` | 3 | Matrices, biases and input shape |
+| TRON 1 or TRON 2 encoder and policy | `EEA` + `EEEA` | 7 | Two parameter files and prepared features |
+| Alpina Micro 2.0-15K | `ILO` | 3 | 61,144-byte checkpoint and 744-byte config |
+| Quasar 3.5-100K | `ILLLO` | 5 | 414,928-byte checkpoint and 745-byte config |
+
+The runtime interprets each instruction as a group of tensor operations. The same instruction stream can use different learned parameters. Program length says nothing about accelerator memory or speed. [Format details and limits](docs/format.md) · [Measured byte counts](docs/sizes.json)
+
+## Convert an ONNX network
+
+Python 3.10 or later is required. Install only the extras you need. The example creates local synthetic data.
+
+```bash
+python -m pip install '.[onnx]'
+python examples/make_mlp.py sample.onnx
+tb o --params sample.tbw < sample.onnx > sample.tbb
+wc -c sample.tbb sample.tbw
+tb r --params sample.tbw --x '[0.5,-1,0.25]' < sample.tbb
+```
+
+The parameter file preserves all source FP32 values. A digest binds it to its instruction sequence. `tb o` alone emits the program and discards the parameters. Output parameter files must be new.
+
+```python
+import numpy as np
+from tinybridge import run
+
+x = np.array([0.5, -1, 0.25], dtype=np.float32)
+print(run("sample.onnx", x))
+```
+
+For complete offline examples with frozen references, see [TRON 1 Point-Foot](https://huggingface.co/Haverbex/TRON1-PointFoot-P150) and [TRON 2 Sole-Foot](https://huggingface.co/Haverbex/TRON2-SoleFoot-P150). Neither example sends robot commands.
+
+## Run a small Hugging Face checkpoint
+
+Only the exact configurations and weight digests in [the catalog](tinybridge/models.json) are accepted. Use an existing regular directory or request an explicit, bounded download. The example uses a character-level model to test the decoder. Token IDs avoid a tokenizer dependency.
+
+```bash
+python -m pip install '.[text]'
+tb fetch alpina-micro-2.0-15k models/alpina
+tb h < models/alpina/config.json > alpina.tbb
+tb r --model models/alpina --steps 4 < alpina.tbb
+# {"backend": "cpu", "result": [49, 8, 73, 85]}
+```
+
+Use `--ids 1,2,3` to supply your own prefix. The runner performs exactly `--steps` greedy steps in the tested 32- or 64-token window. The default prompt and reference token IDs are saved in the catalog. It reads local Safetensors with no pickle, remote Python or automatic Hub fetch.
+
+## Test a device
+
+[Device setup and checks](docs/device.md) describe the two execution modes, the smoke test and the report. Use a Linux environment that already has a working TT-NN and PyTorch stack. Use `python -m tinybridge` in place of `tb` to run directly from a checkout.
+
+```bash
+# Simulator only. Set TT_METAL_SIMULATOR to the full path of libttsim_bh.so first.
+export TT_METAL_SLOW_DISPATCH_MODE=1
+export TT_METAL_DISABLE_SFPLOADMACRO=1
+tb check --backend sim --model models/alpina --report sim.json
+```
+
+On a physical Tenstorrent host, start in a clean shell and explicitly select the device. The text decoder targets Blackhole. The command does not provision, bill, stop or manage any cloud resources.
+
+```bash
+unset TT_METAL_SIMULATOR TT_METAL_SLOW_DISPATCH_MODE TT_METAL_DISABLE_SFPLOADMACRO
+tb check --backend hardware --model models/alpina --report board.json
+```
+
+## Scope and tests
+
+- CUDA accepts the exact token pattern in `examples/add.cu` with `+`, `-` or `*`. It does not compile PTX, binaries, synchronization, arbitrary indexing, launch configuration or general CUDA C++.
+- ONNX supports single-chain FP32 `MatMul + Add` or `Gemm` with optional ELU, ReLU or sigmoid. External tensor files, dynamic dimensions, branches and unsupported operators fail explicitly.
+- Text support is restricted to the pinned tiny checkpoints. Triolet, DR-Tulu2 and MAGI-2 are outside this executable catalog.
+- CPU is the default for `run` and `tb r`. Device execution requires `sim` or `hardware`. TT-NN automatic fallback is disabled. Command failures have a nonzero exit status.
+
+```bash
+python -m pip install '.[test]'
+python -m unittest discover -s tests
+tb check --backend cpu
+```
+
+[Blackhole simulation report](docs/blackhole-sim.json) · [Source models and attribution](NOTICE)

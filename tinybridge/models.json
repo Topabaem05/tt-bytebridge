@@ -1,0 +1,243 @@
+{
+  "alpina-micro-2.0-15k": {
+    "demo_ids": [
+      1,
+      93,
+      91,
+      77,
+      90,
+      6,
+      48,
+      77,
+      84,
+      84,
+      87,
+      2,
+      6,
+      1,
+      73,
+      91,
+      91,
+      81,
+      91,
+      92,
+      73,
+      86,
+      92,
+      6
+    ],
+    "expected": [
+      49,
+      8,
+      73,
+      85,
+      8,
+      41,
+      84,
+      88
+    ],
+    "files": {
+      "config.json": {
+        "bytes": 744,
+        "sha256": "5a49cbe37cf678b4c4a47e3d89d052afe0ab288f8e41ad0580fbff43b853a4a0"
+      },
+      "model.safetensors": {
+        "bytes": 61144,
+        "sha256": "59f29fa189b2b2eacaced2b1535872f4cd66c836d151ae3a38768fba96b5bfd5"
+      }
+    },
+    "layers": 1,
+    "license": "apache-2.0",
+    "sha": "1234545c21895218c0023a4096d00add2f230dac",
+    "source": "Convergent-ch/Alpina-Micro-2.0-15K"
+  },
+  "loomnano-100k": {
+    "demo_ids": [
+      14,
+      4,
+      0,
+      1,
+      3,
+      8,
+      4,
+      9,
+      1,
+      15
+    ],
+    "expected": [
+      0,
+      1,
+      1,
+      3,
+      4,
+      4,
+      8,
+      9,
+      16
+    ],
+    "files": {
+      "config.json": {
+        "bytes": 717,
+        "sha256": "d55f82d4e0ae018c74d7f1184de86b20240797a6ce56c6ee892fec553d4663a3"
+      },
+      "model.safetensors": {
+        "bytes": 395496,
+        "sha256": "87ebaf3a1e943991ee468a27fff79778e3f91d5425961c5e17da22a8abd85dad"
+      }
+    },
+    "layers": 3,
+    "license": "apache-2.0",
+    "sha": "5f1cd3f1e93ad6b79890a3d6aeec99d452b0ddf3",
+    "source": "kfrancesco1/LoomNano-100K"
+  },
+  "quasar-3.2-256k": {
+    "demo_ids": [
+      1,
+      5,
+      206,
+      1084,
+      7,
+      206,
+      6,
+      206
+    ],
+    "expected": [
+      1084,
+      8,
+      623,
+      324,
+      285,
+      404,
+      288,
+      822
+    ],
+    "files": {
+      "config.json": {
+        "bytes": 2693,
+        "sha256": "a68c754d9263e0d05b35726dd8294a9d7a8eb56e6fa22fa90637b5936b5983cc"
+      },
+      "model.safetensors": {
+        "bytes": 511824,
+        "sha256": "a68291124fa6a5dcc2895a42621150d66eef75c9b51c38c1ebd6bd7046c5a25a"
+      }
+    },
+    "layers": 3,
+    "license": "apache-2.0",
+    "packaged_config": {
+      "bytes": 2665,
+      "sha256": "041bd71ef786abcce9285023453e5279e940c3f5622748caa32c94fd2ab193c1"
+    },
+    "sha": "add318dd56d3b1e551eb1061f9124231a3857644",
+    "source": "Convergent-ch/Quasar-3.2-256K"
+  },
+  "quasar-3.2-461k": {
+    "demo_ids": [
+      1,
+      5,
+      206,
+      1084,
+      7,
+      206,
+      6,
+      206
+    ],
+    "expected": [
+      1084,
+      8,
+      623,
+      324,
+      285,
+      404,
+      288,
+      822
+    ],
+    "files": {
+      "config.json": {
+        "bytes": 2706,
+        "sha256": "e25db2469518959c2945c6a09c6abd968f5922ed5ed125f35d96ee0f73a4e4bf"
+      },
+      "model.safetensors": {
+        "bytes": 927056,
+        "sha256": "1010be6294dc87516ec6ffda2a96300583001051107436d1acca8748957c58ff"
+      }
+    },
+    "layers": 6,
+    "license": "apache-2.0",
+    "sha": "cd1977de0cb7682e6dedf6a7d49056731a853603",
+    "source": "Convergent-ch/Quasar-3.2-461K"
+  },
+  "quasar-3.5-100k": {
+    "demo_ids": [
+      1,
+      5,
+      206,
+      47,
+      76,
+      289,
+      86,
+      7,
+      206,
+      6,
+      206
+    ],
+    "expected": [
+      47,
+      76,
+      289,
+      86,
+      8,
+      228,
+      47,
+      300
+    ],
+    "files": {
+      "config.json": {
+        "bytes": 745,
+        "sha256": "055a6c890b43a8b3a4dce7ae8c5e7619d516db137841f404ccc1e72ff76e92b5"
+      },
+      "model.safetensors": {
+        "bytes": 414928,
+        "sha256": "1b5bdff5a63c611c8b23ee080f170a6af3b56e560f2e38694d0d86725e2b23e4"
+      }
+    },
+    "layers": 3,
+    "license": "apache-2.0",
+    "sha": "3b8938bc8a3abf5641d3366d8a5397f5121bb39e",
+    "source": "Convergent-ch/Quasar-3.5-100K"
+  },
+  "slm-tavenel-story-935k": {
+    "demo_ids": [
+      78,
+      109,
+      463,
+      533,
+      332,
+      290,
+      670
+    ],
+    "expected": [
+      43,
+      290,
+      511,
+      629,
+      570,
+      471,
+      290,
+      825
+    ],
+    "files": {
+      "config.json": {
+        "bytes": 683,
+        "sha256": "fec6ebd507fd38ff00b69359f63fd35dde32a89db7dbb53918ba06509d296450"
+      },
+      "model.safetensors": {
+        "bytes": 1874136,
+        "sha256": "8804d57668ac492454d9835841ff2a57f7867dbcbb36df4452ffedfa8813c9a8"
+      }
+    },
+    "layers": 4,
+    "license": "mit",
+    "sha": "9e9ba49e998ac1e536731798d337d1c2f7c21858",
+    "source": "athenista/slm-tavenel-story-935k"
+  }
+}

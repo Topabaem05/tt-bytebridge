@@ -1,0 +1,60 @@
+{
+  "command_ascii_without_redirection": {
+    "tb c": 4,
+    "tb h": 4,
+    "tb o": 4
+  },
+  "cuda": {
+    "program": "+",
+    "program_bytes": 1,
+    "source": 137
+  },
+  "external": [
+    "Python",
+    "NumPy",
+    "PyTorch",
+    "ONNX",
+    "TT-NN",
+    "device kernels"
+  ],
+  "pin_catalog": 4511,
+  "synthetic_onnx": {
+    "file": 3049,
+    "packed_parameters": 2828,
+    "program": "EEA",
+    "program_bytes": 3
+  },
+  "text": {
+    "alpina-micro-2.0-15k": {
+      "config": 744,
+      "program_bytes": 3,
+      "weights": 61144
+    },
+    "loomnano-100k": {
+      "config": 717,
+      "program_bytes": 5,
+      "weights": 395496
+    },
+    "quasar-3.2-256k": {
+      "config": 2693,
+      "program_bytes": 5,
+      "weights": 511824
+    },
+    "quasar-3.2-461k": {
+      "config": 2706,
+      "program_bytes": 8,
+      "weights": 927056
+    },
+    "quasar-3.5-100k": {
+      "config": 745,
+      "program_bytes": 5,
+      "weights": 414928
+    },
+    "slm-tavenel-story-935k": {
+      "config": 683,
+      "program_bytes": 6,
+      "weights": 1874136
+    }
+  },
+  "tinybridge_python_sources": 51392
+}
